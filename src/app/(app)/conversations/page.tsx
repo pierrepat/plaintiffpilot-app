@@ -1,18 +1,32 @@
-import PageHeader from '@/components/PageHeader';
+import { requireViewer } from '@/lib/auth';
+import { activeFirm } from '@/lib/types';
+import { getConversations } from '@/lib/conversations';
+import ConversationsView from '@/components/conversations/ConversationsView';
 
 export const metadata = { title: 'Conversations · PlaintiffPilot' };
 
-/** Placeholder until Slice 2, which builds the lead list and thread view. */
-export default function ConversationsPage() {
-  return (
-    <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
-      <PageHeader
-        title="Conversations"
-        description="Every lead conversation your agent is running, in one place."
-      />
-      <div className="mt-6 rounded-xl border border-dashed border-line bg-surface/60 p-8 text-center">
-        <p className="text-sm text-ink-600">Coming in the next slice.</p>
+// Always render fresh: this page is a live view of an active inbox.
+export const dynamic = 'force-dynamic';
+
+export default async function ConversationsPage() {
+  const viewer = await requireViewer();
+  const firm = activeFirm(viewer);
+
+  if (!firm) {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-16 text-center">
+        <p className="text-sm text-ink-600">
+          No firm is linked to this account yet, so there are no conversations to show.
+        </p>
       </div>
-    </div>
+    );
+  }
+
+  // Fetched here rather than left to the client's first poll, so the list is
+  // already populated on first paint.
+  const conversations = await getConversations(firm.id);
+
+  return (
+    <ConversationsView initialConversations={conversations} firmName={firm.name} />
   );
 }
