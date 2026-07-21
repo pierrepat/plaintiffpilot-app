@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * PlaintiffPilot app design tokens.
+ *
+ * The marketing site (plaintiffpilot.com) is navy-on-navy with a gold accent.
+ * A dashboard has to stay readable for hours, so the app inverts that: a navy
+ * sidebar anchors the brand, the working surface stays light and calm, and gold
+ * is spent sparingly — the active nav item and hero figures, never chrome.
+ */
+@theme {
+  /* Brand — same values as the marketing site */
+  --color-navy-950: #05002a;
+  --color-navy-900: #08003a;
+  --color-navy-800: #0b004f;
+  --color-navy-700: #16106b;
+  --color-navy-600: #241d85;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-gold-400: #ffd966;
+  --color-gold-500: #ffcc33;
+  --color-gold-600: #e0aa00;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Working surface — warm-neutral greys rather than pure grey, so it reads
+     premium instead of default-bootstrap. */
+  --color-surface: #ffffff;
+  --color-canvas: #f7f8fa;
+  --color-line: #e6e8ef;
+  --color-ink-900: #14162b;
+  --color-ink-600: #4a4f6a;
+  --color-ink-400: #7b81a0;
+
+  /* Status palette for lead badges. Each pair is a readable text colour on its
+     own tint, and the set stays distinguishable without relying on hue alone. */
+  --color-ok: #0f8a5f;
+  --color-ok-bg: #e6f6ef;
+  --color-alert: #c62b47;
+  --color-alert-bg: #fdecef;
+  --color-warn: #a86400;
+  --color-warn-bg: #fdf3e2;
+  --color-mute: #63697f;
+  --color-mute-bg: #eff1f5;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "IBM Plex Mono", Menlo, monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-canvas);
+  color: var(--color-ink-900);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tabular figures stop metric columns jittering as numbers refresh. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
