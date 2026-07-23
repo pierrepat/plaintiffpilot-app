@@ -29,6 +29,10 @@ export interface Firm {
 export interface Agency {
   id: string;
   name: string;
+  /** White-label overrides. Null until the agency sets a brand. */
+  display_name: string | null;
+  logo_url: string | null;
+  accent_color: string | null;
   created_at: string;
 }
 

@@ -1,4 +1,5 @@
 import { requireViewer } from '@/lib/auth';
+import { resolveBranding } from '@/lib/branding';
 import AppShell from '@/components/shell/AppShell';
 
 /**
@@ -17,6 +18,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
       email={viewer.email}
       fullName={viewer.fullName}
       contextLabel={contextLabel}
+      branding={resolveBranding(viewer)}
       switcher={
         viewer.role === 'agency'
           ? { firms: viewer.firms, activeFirm: viewer.activeFirm }

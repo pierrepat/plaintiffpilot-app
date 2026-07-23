@@ -5,12 +5,14 @@ import Sidebar from './Sidebar';
 import FirmSwitcher from './FirmSwitcher';
 import UserMenu from './UserMenu';
 import type { Firm } from '@/lib/types';
+import type { Branding } from '@/lib/branding';
 
 interface AppShellProps {
   children: React.ReactNode;
   email: string;
   fullName: string | null;
   contextLabel: string;
+  branding: Branding;
   /** Present only for agency users; firm users get no switcher. */
   switcher: { firms: Firm[]; activeFirm: Firm | null } | null;
 }
@@ -25,6 +27,7 @@ export default function AppShell({
   email,
   fullName,
   contextLabel,
+  branding,
   switcher,
 }: AppShellProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -34,7 +37,7 @@ export default function AppShell({
       {/* Desktop sidebar */}
       <aside className="hidden w-[228px] shrink-0 lg:block">
         <div className="fixed inset-y-0 left-0 w-[228px]">
-          <Sidebar />
+          <Sidebar branding={branding} />
         </div>
       </aside>
 
@@ -48,7 +51,7 @@ export default function AppShell({
             className="absolute inset-0 bg-navy-950/50"
           />
           <div className="absolute inset-y-0 left-0 w-[248px] shadow-2xl">
-            <Sidebar onNavigate={() => setDrawerOpen(false)} />
+            <Sidebar branding={branding} onNavigate={() => setDrawerOpen(false)} />
           </div>
         </div>
       )}
